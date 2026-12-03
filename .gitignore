@@ -1,0 +1,71 @@
+# =====================================================================
+#  .gitignore — Nausicaä: Biblioteca dos Conflitos
+#  Objetivo: nada secreto, pesado ou pessoal vai para o GitHub.
+#  ATENÇÃO: o .gitignore só vale para arquivos que AINDA NÃO foram enviados.
+#  Se um segredo já foi commitado, trocar a senha é obrigatório (veja docs/publicacao.md).
+# =====================================================================
+
+# ---------- SEGREDOS E CREDENCIAIS (nunca publicar) ----------
+# Senha do banco: o modelo (config.exemplo.php) é publicado, o real não
+backend/config/*
+!backend/config/config.exemplo.php
+!backend/config/.htaccess
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+id_rsa*
+.htpasswd
+secrets.*
+credentials.*
+
+# ---------- BACKUPS E CÓPIAS DO BANCO COM DADOS REAIS ----------
+# (banco/database.sql, o script oficial, NÃO é ignorado)
+backup*/
+*.bak
+*.sql.gz
+*.sql.zip
+dump*.sql
+*-dump.sql
+
+# ---------- LOGS E ARQUIVOS DE DIAGNÓSTICO ----------
+*.log
+error_log
+php_errors.log
+phpinfo.php
+info.php
+
+# ---------- ARQUIVOS ENVIADOS PELOS USUÁRIOS (futuro upload) ----------
+backend/uploads/
+frontend/uploads/
+
+# ---------- DEPENDÊNCIAS ----------
+node_modules/
+vendor/
+composer.phar
+
+# ---------- PLATAFORMAS DE HOSPEDAGEM ----------
+.vercel/
+.netlify/
+
+# ---------- SISTEMA E EDITORES ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---------- PACOTES E MÍDIA PESADA ----------
+# Vídeo: use link do YouTube. Se precisar mesmo de um arquivo, remova a linha do formato.
+*.zip
+*.rar
+*.7z
+*.mp4
+*.mov
