@@ -26,8 +26,7 @@
       '<label>Senha<input name="senha" type="password" minlength="8" autocomplete="'+(modo==='cadastro'?'new-password':'current-password')+'" required></label>'+
       (modo==='cadastro'?'<label>Confirmar senha<input name="confirmar" type="password" minlength="8" autocomplete="new-password" required></label>':'')+
       '<button type="submit">'+(modo==='cadastro'?'Criar perfil neste navegador':'Entrar')+'</button></form>'+
-      '<div class="conta-links">'+(modo==='cadastro'?'<a href="conta.html?modo=entrar">Já tenho perfil</a>':'<a href="conta.html?modo=cadastro">Criar perfil</a>')+'<a href="index.html">Voltar ao site</a></div>'+
-      '';
+      '<div class="conta-links">'+(modo==='cadastro'?'<a href="conta.html?modo=entrar">Já tenho perfil</a>':'<a href="conta.html?modo=cadastro">Criar perfil</a>')+'<a href="index.html">Voltar ao site</a></div>';
     box.querySelector('form').addEventListener('submit',function(ev){ev.preventDefault();processar(modo,ev.currentTarget);});
   }
   function bytesHex(hex){var a=new Uint8Array(hex.length/2);for(var i=0;i<a.length;i++)a[i]=parseInt(hex.substr(i*2,2),16);return a;}
