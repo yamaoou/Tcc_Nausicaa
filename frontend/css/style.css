@@ -491,3 +491,14 @@ body[data-pagina="solucoes"]{--ok:#2F6B3A;--atencao:#A5432F;--aviso:#B07A2A}
 .quiz-nota{margin:0 0 8px;font-size:18px;color:var(--mute)}
 .quiz-nota strong{font-size:clamp(56px,8vw,96px);line-height:1;color:var(--acc);letter-spacing:-.03em}
 @media (max-width:700px){.quiz-op{grid-template-columns:1fr}}
+
+/* ---------- Conta do visitante ---------- */
+.conta-area{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.conta-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border:1px solid var(--borda);border-radius:999px;font-size:12px;font-weight:600;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.conta-link:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.conta-link.destaque{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.conta-link.destaque:hover{background:var(--acc);border-color:var(--acc)}
+.conta-nome{font-size:12px;color:var(--mute);max-width:150px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:900px){
+  .conta-area{width:100%;justify-content:flex-start;flex-wrap:wrap;padding:4px 0 8px}
+}
