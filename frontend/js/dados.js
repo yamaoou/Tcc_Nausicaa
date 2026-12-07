@@ -227,7 +227,7 @@ TEXTOS: {
       { titulo: 'Fontes',
         texto: ['Os textos são resumos escolares feitos a partir de fontes acadêmicas, institucionais e jornalísticas, indicadas ao final de cada conteúdo. Números de vítimas variam conforme a fonte e devem ser lidos como estimativas. Referência geral: HOBSBAWM, Eric. A era dos extremos: o breve século XX. São Paulo: Companhia das Letras, 1995.'] },
 { titulo: 'Responsáveis',
-        texto: ['Grupo 4 de Projeto Integrador: Intervenção Cidadã — Arthur Barbosa e João Gabriel.'] }
+        texto: ['Arthur Barbosa e João Gabriel.'] }
     ]
   },
   rodape: {
