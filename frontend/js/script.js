@@ -101,8 +101,8 @@ function montarTopo() {
           <li><a href="favoritos.html"${pagina === 'favoritos' ? ' aria-current="page"' : ''}>Favoritos<span class="num" data-contagem-fav data-zero="true">0</span></a></li>
         </ul></nav>
         <div class="conta-area" id="conta-area">
-          <a class="conta-link" href="../backend/acesso/login.php?voltar=site">Entrar</a>
-          <a class="conta-link destaque" href="../backend/acesso/cadastro.php?voltar=site">Criar conta</a>
+          <a class="conta-link" href="conta.html?modo=entrar">Entrar</a>
+          <a class="conta-link destaque" href="conta.html?modo=cadastro">Criar conta</a>
         </div>
         <div class="busca">
           <form role="search" id="busca-form" autocomplete="off">
@@ -121,17 +121,18 @@ function montarTopo() {
     burger.setAttribute('aria-label', a ? 'Fechar menu' : 'Abrir menu');
   });
 
-  // Atualiza o menu conforme a sessão PHP do visitante.
-  fetch('../backend/api/sessao.php', { credentials: 'same-origin' })
-    .then(r => { if (!r.ok) throw new Error('Sessão indisponível'); return r.json(); })
-    .then(s => {
-      const conta = $('#conta-area', el);
-      if (!conta || !s.logado || !s.usuario) return;
+  // Perfil demonstrativo salvo apenas neste navegador (não substitui autenticação no servidor).
+  try {
+    const email = localStorage.getItem('nausicaa:sessao-local:v1');
+    const usuarios = JSON.parse(localStorage.getItem('nausicaa:usuarios-locais:v1') || '[]');
+    const usuario = usuarios.find(u => u.email === email);
+    const conta = $('#conta-area', el);
+    if (conta && usuario) {
       conta.innerHTML = `
-        <span class="conta-nome">Olá, ${esc(s.usuario.nome)}</span>
-        <a class="conta-link" href="../backend/acesso/sair.php?voltar=site">Sair</a>`;
-    })
-    .catch(() => { /* sem PHP ativo, o site continua público */ });
+        <span class="conta-nome">Olá, ${esc(usuario.nome)}</span>
+        <a class="conta-link" href="conta.html?sair=1">Sair</a>`;
+    }
+  } catch (e) { /* navegação segue disponível mesmo se o armazenamento estiver bloqueado */ }
 }
 
 function montarRodape() {
