@@ -550,3 +550,95 @@ body[data-pagina="solucoes"]{--ok:#2F6B3A;--atencao:#A5432F;--aviso:#B07A2A}
   .rodape-in{grid-template-columns:1fr;row-gap:22px}
   .r1,.r2,.r3,.r4{grid-column:1/-1;margin-top:0}
 }
+
+
+/* ---------- Ajustes de usabilidade mobile e estabilidade visual ---------- */
+html{overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px;overflow-x:clip}
+.wrap,.topo-in,.pagina,.secao{min-width:0}
+img{height:auto}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+.artigo,.sol-bloco,.conta-pagina,.entrada .info,.banner-txt{min-width:0}
+.artigo p,.artigo li,.sol-bloco p,.sol-bloco li{overflow-wrap:anywhere}
+@media(max-width:600px){
+  :root{--pad:16px}
+  html{scroll-padding-top:60px}
+  .topo-in{min-height:56px;gap:8px}
+  .marca{gap:7px;font-size:12px;min-width:0;max-width:calc(100% - 52px)}
+  .marca span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .burger{flex:0 0 44px}
+  .topo-dir{max-height:calc(100dvh - 56px);overflow-y:auto;overscroll-behavior:contain;padding:8px var(--pad) 16px}
+  .menu a{min-height:48px}
+  .conta-area{gap:8px}
+  .conta-link{min-height:40px}
+  .busca form{height:44px}
+  .busca-res{max-height:min(50dvh,320px)}
+  .cab-tema{padding:36px 0 30px}
+  .cab-tema h1,.pagina h1{font-size:clamp(34px,10vw,44px);line-height:1.04}
+  .cab-tema .lead,.pagina .lead{font-size:15px}
+  .pagina{padding-top:36px;padding-bottom:28px}
+  .secao{padding-top:56px}
+  .espaco{height:56px}
+  .carrossel{padding:24px 0 18px;--sw:94%}
+  .car-slide{height:clamp(210px,58vw,340px);border-radius:6px}
+  .car-track{gap:10px}
+  .car-legenda,.car-controles{width:var(--sw)}
+  .car-legenda{align-items:flex-start;flex-direction:column;gap:10px;padding-top:14px}
+  .car-legenda h2{font-size:clamp(22px,6vw,28px);line-height:1.12}
+  .car-legenda .link-forte{white-space:normal}
+  .car-seta{width:40px;height:40px}
+  .car-seta.ant{left:8px}
+  .car-seta.prox{left:calc(var(--sw) - 48px)}
+  .car-pos{gap:10px;font-size:12px}
+  .car-pontos{gap:3px}
+  .car-pontos button{width:25px;min-height:44px}
+  .video{row-gap:0}
+  .video h2{font-size:clamp(28px,8vw,36px)}
+  .video .tela{margin-top:20px}
+  .video-caixa{font-size:10px;letter-spacing:.08em}
+  .video-caixa .play{width:52px;height:52px}
+  .banner{padding:22px 18px}
+  .banner h2{font-size:clamp(28px,8vw,36px)}
+  .banner-img{min-height:180px;padding:12px}
+  .banner-img img{max-height:220px}
+  .cab-secao{align-items:flex-start;gap:12px}
+  .filtros{gap:6px}
+  .filtros .rot{width:100%;margin:0 0 2px}
+  .chip{min-height:40px;padding:0 12px}
+  .entrada{padding:22px 0;row-gap:0}
+  .entrada .img{height:auto;aspect-ratio:16/10}
+  .entrada .info{margin-top:16px}
+  .entrada h3{font-size:24px}
+  .ficha{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .acoes{gap:8px}
+  .btn,.btn-fav{max-width:100%;min-height:44px}
+  .grade-obras{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .obra-tit,.obra-aut{font-size:13px;overflow-wrap:anywhere}
+  .obra-img{margin-bottom:8px}
+  .fav-item{grid-template-columns:64px minmax(0,1fr);gap:12px}
+  .fav-item .mini{height:64px}
+  .fav-item h3{font-size:17px;overflow-wrap:anywhere}
+  .fav-item .acoes{grid-column:1/-1}
+  .rodape-in{padding-top:32px;padding-bottom:28px;row-gap:18px}
+  .quiz{padding:18px}
+  .quiz-topo{flex-wrap:wrap;gap:8px}
+  .quiz-op{grid-template-columns:1fr}
+  .quiz-op button{min-height:52px;padding:12px}
+  .solucoes-layout{gap:14px}
+  .sol-bloco{padding:18px}
+  .sol-indice{overflow:visible}
+  .sol-indice a{min-height:40px}
+  .conta-pagina{padding:22px 18px}
+  .conta-pagina h1{font-size:32px}
+  .conta-links{gap:10px}
+}
+@media(max-width:380px){
+  .car-pontos button{width:20px}
+  .ficha{grid-template-columns:1fr}
+  .conta-area{align-items:stretch}
+  .conta-link{padding:0 10px;font-size:11px}
+}
+@media(hover:none){
+  .btn:hover,.btn-fav:hover,.chip:hover,.conta-link:hover{transform:none}
+}
