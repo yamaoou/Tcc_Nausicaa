@@ -15,11 +15,30 @@
 (function () {
   'use strict';
 
-  var BACKEND = '../backend/';
+  var BACKEND = window.NAUSICAA_BACKEND || ((location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '../backend/' : '');
   var API = BACKEND + 'api/';
   var TEMPO = 4000;   // ms de espera antes de usar o dados.js
 
   var D = window.DADOS = window.DADOS || {};
+
+  // PWA: manifesto e cache offline. O service worker guarda apenas arquivos estáticos.
+  (function prepararPWA() {
+    var manifest = document.createElement('link');
+    manifest.rel = 'manifest';
+    manifest.href = 'manifest.webmanifest';
+    document.head.appendChild(manifest);
+    var tema = document.createElement('meta');
+    tema.name = 'theme-color';
+    tema.content = '#172B35';
+    document.head.appendChild(tema);
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function (e) {
+          if (window.console && console.warn) console.warn('[Nausicaä] cache offline indisponível', e);
+        });
+      });
+    }
+  })();
   var pagina = (document.body && document.body.dataset.pagina) || '';
 
   function carregar(src) {
