@@ -113,16 +113,7 @@ function ligarSimulador() {
   });
 }
 
-/* ---------- 5. Caso ---------- */
-function caso(d) {
-  return intro(d) + `
-    <ol class="caminhos sol-lista">${cada(d.pontos, (p, i) => `
-      <li><span class="n">${num(i)}</span><div><strong>${esc(p.titulo)}</strong>${p.texto ? `<span class="t">${esc(p.texto)}</span>` : ''}</div></li>`)}</ol>
-    ${d.reflexao ? `<blockquote class="sol-frase"><p>${esc(d.reflexao)}</p></blockquote>` : ''}
-    <p class="sol-nota">${esc(d.aviso)}${d.fonte ? `<br><span class="peq"><b>Fonte:</b> ${esc(d.fonte)}</span>` : ''}</p>`;
-}
-
-/* ---------- 6. Mundo ---------- */
+/* ---------- 5. Mundo ---------- */
 function mundo(d) {
   const nomes = {};
   (D.ACERVO || []).forEach(a => { nomes[a.id] = a.titulo; });
