@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "Nausicaä: Biblioteca dos Conflitos",
+  "short_name": "Nausicaä",
+  "description": "Biblioteca educativa sobre conflitos históricos e cultura de paz.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E8F0F2",
+  "theme_color": "#172B35",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
