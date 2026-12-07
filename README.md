@@ -94,6 +94,7 @@ a pontuação; o administrador vê esses dados em **Resultados**.
 - [DER e dicionário de dados](docs/der.md)
 - [Análise estrutural do site](docs/analise-estrutural.md)
 - [Roteiro de testes](docs/roteiro-de-testes.md)
+- [Aplicativo desktop para Windows](desktop/README.md) (Electron + PHP local + MySQL do XAMPP)
 - [Guia para transformar o site em programa](docs/guia-futuro-programa.md)
 - [Publicação (Vercel, hospedagem PHP) e checklist de segurança](docs/publicacao.md)
 
