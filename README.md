@@ -25,11 +25,13 @@ Arquitetura: **Front-end (site) → API (PHP) → Banco de dados (MySQL)**.
 nausicaa/
 ├─ index.html              abre o site (redireciona para frontend/)
 ├─ frontend/               TUDO o que o visitante vê
-│  ├─ index.html, obras.html, conteudo.html, favoritos.html, sobre.html, solucoes.html
+│  ├─ index.html, obras.html, conteudo.html, favoritos.html, sobre.html, solucoes.html, conta.html
 │  ├─ css/style.css        estilos (um arquivo; seções comentadas)
 │  ├─ js/dados.js          textos e conteúdo de reserva (usado se o banco falhar)
 │  ├─ js/script.js         comportamento do site (busca, carrossel, quiz, obras, favoritos)
 │  ├─ js/solucoes.js       monta a aba Soluções
+│  ├─ js/conta.js          perfil local demonstrativo do front-end
+│  ├─ manifest.webmanifest, sw.js, icon.svg  instalação PWA e cache offline
 │  ├─ js/api.js            liga o site ao back-end (única configuração: caminho do backend)
 │  └─ img/                 imagens do site
 ├─ backend/                TUDO o que roda no servidor
