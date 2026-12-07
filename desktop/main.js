@@ -10,23 +10,38 @@ let phpProcess = null;
 let mainWindow = null;
 
 function copyAppData() {
+  // Durante o desenvolvimento, use a pasta do projeto diretamente.
+  // Isso evita cópias desnecessárias para AppData e facilita editar/testar.
+  if (!app.isPackaged) {
+    return path.resolve(__dirname, "..");
+  }
+
   const destination = path.join(app.getPath("userData"), "nausicaa");
-  if (!fs.existsSync(destination)) {
-    const source = app.isPackaged
-      ? path.join(process.resourcesPath, "appdata")
-      : path.resolve(__dirname, "..");
-    fs.mkdirSync(destination, { recursive: true });
-    for (const folder of ["frontend", "backend", "banco"]) {
-      const from = path.join(source, folder);
-      if (!fs.existsSync(from)) throw new Error("Pasta do projeto não encontrada: " + from);
-      fs.cpSync(from, path.join(destination, folder), { recursive: true });
+  const source = path.join(process.resourcesPath, "appdata");
+
+  fs.mkdirSync(destination, { recursive: true });
+
+  for (const folder of ["frontend", "backend", "banco"]) {
+    const from = path.join(source, folder);
+    const to = path.join(destination, folder);
+
+    if (!fs.existsSync(from)) {
+      throw new Error("Pasta do aplicativo não encontrada: " + from);
+    }
+
+    // Copia cada pasta individualmente; também recupera instalações parciais.
+    if (!fs.existsSync(to)) {
+      fs.cpSync(from, to, { recursive: true, force: true });
     }
   }
+
   const example = path.join(destination, "backend", "config", "config.exemplo.php");
   const config = path.join(destination, "backend", "config", "config.php");
+
   if (!fs.existsSync(config) && fs.existsSync(example)) {
     fs.copyFileSync(example, config);
   }
+
   return destination;
 }
 
