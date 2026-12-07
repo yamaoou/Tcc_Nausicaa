@@ -87,6 +87,19 @@ function midia(item, rotulo, prioridade = false) {
     : `<div class="ph" role="img" aria-label="${esc(rotulo)}">${esc(rotulo)}</div>`;
 }
 
+
+// Se um endereço externo de imagem sair do ar, mostra um aviso no lugar do espaço vazio.
+document.addEventListener('error', function (evento) {
+  const img = evento.target;
+  if (!img || !img.matches || !img.matches('img.midia')) return;
+  const reserva = document.createElement('div');
+  reserva.className = 'ph';
+  reserva.setAttribute('role', 'img');
+  reserva.setAttribute('aria-label', 'Imagem indisponível: ' + (img.alt || 'obra'));
+  reserva.textContent = 'Imagem indisponível';
+  img.replaceWith(reserva);
+}, true);
+
 function montarTopo() {
   const el = $('#topo');
   if (!el) return;
