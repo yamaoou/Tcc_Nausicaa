@@ -331,7 +331,7 @@ body[data-pagina="index"] .titulo-secao,body[data-pagina="index"] .video h2,body
 .rodape{margin-top:clamp(72px,9vw,128px);border-top:1px solid var(--ink)}
 .rodape-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding-top:48px;padding-bottom:40px}
 .rodape-in>div,.rodape-in>nav{font-size:14px;line-height:1.6}
-.r1{grid-column:1 / span 4}.r2{grid-column:6 / span 2}.r3{grid-column:8 / span 3}.r4{grid-column:11 / span 2}
+.r1{grid-column:1 / span 3}.r2{grid-column:4 / span 2}.r3{grid-column:6 / span 4}.r4{grid-column:10 / span 3}
 .rodape .tit-r{display:block;font-size:12px;letter-spacing:.1em;color:var(--mute);font-weight:600;margin-bottom:10px}
 .rodape .nome{font-size:16px;font-weight:600;letter-spacing:-.01em;margin:0 0 12px}
 .rodape nav a{display:block;padding:4px 0}
@@ -492,13 +492,49 @@ body[data-pagina="solucoes"]{--ok:#2F6B3A;--atencao:#A5432F;--aviso:#B07A2A}
 .quiz-nota strong{font-size:clamp(56px,8vw,96px);line-height:1;color:var(--acc);letter-spacing:-.03em}
 @media (max-width:700px){.quiz-op{grid-template-columns:1fr}}
 
-/* ---------- Conta do visitante ---------- */
+
+
+/* ---------- Soluções: leitura em blocos e navegação interna ---------- */
+.solucoes-layout{max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
+.sol-indice{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0 0 18px;border-bottom:1px solid var(--linha)}
+.sol-indice a{display:inline-flex;align-items:center;gap:9px;padding:9px 13px;border:1px solid var(--borda);border-radius:999px;font-size:13px;font-weight:600;background:var(--papel)}
+.sol-indice a span{color:var(--acc);font-variant-numeric:tabular-nums}
+.sol-indice a:hover{border-color:var(--acc);background:var(--acc-claro)}
+.sol-bloco{min-width:0;padding:clamp(20px,2.5vw,32px);border:1px solid var(--linha);border-radius:14px;background:var(--papel)}
+.sol-bloco-cab{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sol-bloco-num{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc-claro);color:var(--acc);font-size:12px;font-weight:700}
+.sol-bloco .sol-bloco-conteudo>h2:first-child{margin:0 0 10px;font-size:clamp(22px,2.5vw,30px);line-height:1.12}
+.sol-bloco .sol-bloco-conteudo>p:first-of-type{color:var(--mute);margin-bottom:22px}
+.sol-bloco .caminhos{border-top:1px solid var(--linha)}
+.sol-educacao,.sol-etapas,.sol-simulador,.sol-mundo{grid-column:1/-1}
+.sol-educacao .sol-exemplo{margin-top:22px}
+.sol-metodos,.sol-paz{grid-column:span 1}
+.sol-bloco .sol-nota{margin-top:18px}
+.sol-bloco .sol-frase{margin-top:20px}
+.sol-bloco .sol-cen{padding:18px 0}
+.sol-bloco .sol-cen:first-of-type{border-top:1px solid var(--linha)}
+.sol-bloco .sol-cen:last-of-type{border-bottom:1px solid var(--linha)}
+.sol-bloco .sol-lista details[open]{padding-bottom:4px}
+
+/* ---------- Conta local demonstrativa ---------- */
 .conta-area{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .conta-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border:1px solid var(--borda);border-radius:999px;font-size:12px;font-weight:600;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
 .conta-link:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .conta-link.destaque{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .conta-link.destaque:hover{background:var(--acc);border-color:var(--acc)}
 .conta-nome{font-size:12px;color:var(--mute);max-width:150px;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:900px){
-  .conta-area{width:100%;justify-content:flex-start;flex-wrap:wrap;padding:4px 0 8px}
-}
+.conta-pagina{max-width:560px;margin:0 auto;padding:clamp(24px,5vw,52px);border:1px solid var(--linha);border-radius:16px;background:var(--papel)}
+.conta-pagina h1{margin:0 0 12px}
+.conta-pagina .conta-intro{color:var(--mute);margin-bottom:24px}
+.conta-pagina form{display:grid;gap:16px}
+.conta-pagina label{display:grid;gap:7px;font-size:13px;font-weight:600}
+.conta-pagina input{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--borda);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+.conta-pagina button{min-height:46px;padding:10px 18px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:600 14px var(--fonte);cursor:pointer}
+.conta-pagina button:hover{background:var(--acc)}
+.conta-aviso{margin:16px 0;padding:12px 14px;border-left:3px solid var(--acc);background:var(--acc-claro);font-size:13px}
+.conta-erro{border-left-color:#A5432F;background:#FBF2EE}
+.conta-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;font-size:13px}
+.conta-links a{text-decoration:underline}
+.conta-seguranca{margin-top:22px;padding-top:16px;border-top:1px solid var(--linha);font-size:12px;color:var(--mute)}
+@media(max-width:900px){.conta-area{width:100%;justify-content:flex-start;flex-wrap:wrap;padding:4px 0 8px}}
+@media(max-width:760px){.solucoes-layout{grid-template-columns:1fr}.sol-metodos,.sol-paz,.sol-educacao,.sol-etapas,.sol-simulador,.sol-mundo{grid-column:1}.sol-indice{gap:6px}.sol-indice a{font-size:12px;padding:8px 10px}}
