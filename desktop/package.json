@@ -1,0 +1,53 @@
+{
+  "name": "nausicaa-desktop",
+  "version": "1.0.0",
+  "description": "Aplicativo desktop da Biblioteca dos Conflitos Nausicaä",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "br.com.nausicaa.bibliotecadosconflitos",
+    "productName": "Nausicaä",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend",
+        "to": "appdata/frontend"
+      },
+      {
+        "from": "../backend",
+        "to": "appdata/backend"
+      },
+      {
+        "from": "../banco",
+        "to": "appdata/banco"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "Nausicaa-${version}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
