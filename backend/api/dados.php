@@ -98,7 +98,7 @@ try {
             "autor"     => txt($o["autor"]),
             "ano"       => txt($o["ano"]),
             "descricao" => txt($o["descricao"]),
-            "imagem"    => ((int) $o["id"] === 1) ? "https://filmartgallery.com/cdn/shop/products/Schindlers-List-Vintage-Movie-Poster-Original_63433963_5000x.jpg?v=1771934261" : (((int) $o["id"] === 2) ? "https://sothebys-md.brightspotcdn.com/dims4/default/68eb9b7/2147483647/strip/true/crop/2400x2400%2B0%2B0/resize/800x800%21/quality/90/?url=http%3A%2F%2Fsothebys-brightspot.s3.amazonaws.com%2Fmedia-desk%2Fc6%2F22%2F54e9fed8400d8f383ab541dff1a0%2Fdr-strangelove.jpg" : txt($o["imagem"])),
+            "imagem"    => ((int) $o["id"] === 1) ? "https://filmartgallery.com/cdn/shop/products/Schindlers-List-Vintage-Movie-Poster-Original_2d9396e4_5000x.jpg?v=1771958425" : (((int) $o["id"] === 2) ? "https://filmartgallery.com/cdn/shop/files/Dr_-Strangelove-Vintage-Movie-Poster-Original_ffda24e7.jpg?v=1749525034" : txt($o["imagem"])),
             "link"      => txt($o["link"]),
         ];
     }
