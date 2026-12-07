@@ -172,25 +172,6 @@ TEXTOS: {
       ]
     },
 
-    /* Caso */
-    caso: {
-      menu: 'Mediadores mirins',
-      rotulo: 'Mediação na prática',
-      titulo: 'O caso dos mediadores mirins',
-      texto: 'Em Araçatuba (SP), um projeto de mediação escolar descrito em material didático formou estudantes para ajudar a resolver conflitos na própria escola.',
-      pontos: [
-        { titulo: 'Capacitação de estudantes' },
-        { titulo: 'Prática do diálogo' },
-        { titulo: 'Justiça restaurativa' },
-        { titulo: 'Aconselhamento individual e coletivo' },
-        { titulo: 'Círculos restaurativos' },
-        { titulo: 'Participação da comunidade' }
-      ],
-      reflexao: '',
-      aviso: 'Exemplo documentado em material didático. Aqui aparecem só as linhas gerais, sem números ou resultados.',
-      fonte: '[Indicar título, autor e ano do material didático usado]'
-    },
-
     /* Do cotidiano ao mundo */
     mundo: {
       menu: 'Conflitos mundiais',
@@ -245,15 +226,13 @@ TEXTOS: {
                 'Ao reconhecer esses padrões na história, aprendemos a identificá-los em casa, na escola e nas redes, e a usar ferramentas parecidas: negociar, checar fontes, ouvir o outro e pedir ajuda quando há risco. O macro nos dá exemplos e alertas; o micro é onde podemos agir.'] },
       { titulo: 'Fontes',
         texto: ['Os textos são resumos escolares feitos a partir de fontes acadêmicas, institucionais e jornalísticas, indicadas ao final de cada conteúdo. Números de vítimas variam conforme a fonte e devem ser lidos como estimativas. Referência geral: HOBSBAWM, Eric. A era dos extremos: o breve século XX. São Paulo: Companhia das Letras, 1995.'] },
-      { titulo: 'Créditos das imagens',
-        texto: ['[Preencher com o autor, a fonte e a licença de cada imagem usada no site]'] },
-      { titulo: 'Responsáveis',
-        texto: ['Grupo 4 de Projeto Integrador: Intervenção Cidadã — Arthur Barbosa, João Gabriel, Kaio Henrique, Mariana Prates e Victoria.'] }
+{ titulo: 'Responsáveis',
+        texto: ['Grupo 4 de Projeto Integrador: Intervenção Cidadã — Arthur Barbosa e João Gabriel.'] }
     ]
   },
   rodape: {
     descricao:    'Trabalho realizado para o TCC do curso de Análise e desenvolvimento de sistemas.',
-    creditos:     '',
+    creditos:     'Referência geral: HOBSBAWM, Eric. A era dos extremos: o breve século XX. São Paulo: Companhia das Letras, 1995.',
     responsaveis: 'Arthur Barbosa & João Gabriel'
   }
 },
