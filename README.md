@@ -104,3 +104,4 @@ Mantenha as imagens otimizadas (`.webp`, até 1600 px, 150–300 KB). Detalhes e
 ## Integrantes
 
 Grupo 4 — Arthur Barbosa e João Gabriel.
+https://tccnausicaa-frontend.vercel.app/index.html
