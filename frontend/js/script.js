@@ -100,6 +100,10 @@ function montarTopo() {
           ${itens.map(([id, href, t]) => `<li><a href="${href}"${pagina === id ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}
           <li><a href="favoritos.html"${pagina === 'favoritos' ? ' aria-current="page"' : ''}>Favoritos<span class="num" data-contagem-fav data-zero="true">0</span></a></li>
         </ul></nav>
+        <div class="conta-area" id="conta-area">
+          <a class="conta-link" href="../backend/acesso/login.php?voltar=site">Entrar</a>
+          <a class="conta-link destaque" href="../backend/acesso/cadastro.php?voltar=site">Criar conta</a>
+        </div>
         <div class="busca">
           <form role="search" id="busca-form" autocomplete="off">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
@@ -116,6 +120,18 @@ function montarTopo() {
     burger.setAttribute('aria-expanded', a);
     burger.setAttribute('aria-label', a ? 'Fechar menu' : 'Abrir menu');
   });
+
+  // Atualiza o menu conforme a sessão PHP do visitante.
+  fetch('../backend/api/sessao.php', { credentials: 'same-origin' })
+    .then(r => { if (!r.ok) throw new Error('Sessão indisponível'); return r.json(); })
+    .then(s => {
+      const conta = $('#conta-area', el);
+      if (!conta || !s.logado || !s.usuario) return;
+      conta.innerHTML = `
+        <span class="conta-nome">Olá, ${esc(s.usuario.nome)}</span>
+        <a class="conta-link" href="../backend/acesso/sair.php?voltar=site">Sair</a>`;
+    })
+    .catch(() => { /* sem PHP ativo, o site continua público */ });
 }
 
 function montarRodape() {
