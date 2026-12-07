@@ -81,9 +81,9 @@ window.addEventListener('storage', e => { if (e.key === CHAVE) atualizarFavs(); 
 /* ============================================================
    Partes comuns: topo, rodapé, busca
    ============================================================ */
-function midia(item, rotulo) {
+function midia(item, rotulo, prioridade = false) {
   return item.imagem
-    ? `<img class="midia" src="${esc(item.imagem)}" alt="${esc(item.titulo)}" loading="lazy">`
+    ? `<img class="midia" src="${esc(item.imagem)}" alt="${esc(item.titulo)}" loading="${prioridade ? "eager" : "lazy"}" decoding="async"${prioridade ? " fetchpriority=\"high\"" : ""}>`
     : `<div class="ph" role="img" aria-label="${esc(rotulo)}">${esc(rotulo)}</div>`;
 }
 
@@ -236,7 +236,7 @@ function carrossel() {
   if (!n) { el.hidden = true; return; }
   const INTERVALO = 5000; // troca automática a cada 5 segundos
   const track = $('#car-track'), pontos = $('#car-pontos');
-  track.innerHTML = itens.map((c, i) => `<div class="car-slide c${i % 5}" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${n}">${midia(c, '[ IMAGEM DO CONFLITO ]')}</div>`).join('');
+  track.innerHTML = itens.map((c, i) => `<div class="car-slide c${i % 5}" role="group" aria-roledescription="slide" aria-label="${i + 1} de ${n}">${midia(c, '[ IMAGEM DO CONFLITO ]', i === 0)}</div>`).join('');
   pontos.innerHTML = itens.map((_, i) => `<button type="button" aria-label="Ir para o slide ${i + 1}"></button>`).join('');
   const slides = $$('.car-slide', track), bolas = $$('button', pontos);
   const pos = $('#car-pos');
