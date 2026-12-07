@@ -55,6 +55,14 @@ nausicaa/
 5. Abra `http://localhost/nausicaa/backend/teste.php`: tudo deve aparecer em verde.
 6. Abra `http://localhost/nausicaa/` para ver o site.
 
+## Publicação rápida no Vercel (front-end/PWA)
+
+1. Importe este repositório no Vercel.
+2. Em **Root Directory**, escolha `frontend`.
+3. Em Framework Preset, selecione **Other**; deixe Build Command e Output Directory vazios.
+4. Faça o Deploy. O site será publicado como PWA e poderá ser instalado pelo Chrome.
+5. O login demonstrativo do front-end salva um perfil somente neste navegador. O painel PHP/MySQL não roda no Vercel; para login real, use hospedagem com PHP + MySQL.
+
 ## Como usar o painel
 
 1. Acesse `http://localhost/nausicaa/backend/acesso/cadastro.php` e crie a sua conta.
@@ -93,4 +101,4 @@ Mantenha as imagens otimizadas (`.webp`, até 1600 px, 150–300 KB). Detalhes e
 
 ## Integrantes
 
-Grupo 4 — Arthur Barbosa, João Gabriel, Kaio Henrique, Mariana Prates e Victoria.
+Grupo 4 — Arthur Barbosa e João Gabriel.
