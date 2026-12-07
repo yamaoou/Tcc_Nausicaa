@@ -146,8 +146,15 @@ function paz(d) {
 }
 
 /* ---------- montagem ---------- */
-const ORDEM = [['educacao', educacao], ['etapas', etapas], ['metodos', metodos], ['simulador', simulador], ['caso', caso], ['mundo', mundo], ['paz', paz]];
-box.innerHTML = ORDEM.filter(([k]) => S[k]).map(([k, fn]) => `<section id="${k}">${fn(S[k])}</section>`).join('');
+const ORDEM = [['educacao', educacao], ['etapas', etapas], ['metodos', metodos], ['simulador', simulador], ['mundo', mundo], ['paz', paz]];
+box.classList.add('solucoes-layout');
+const disponiveis = ORDEM.filter(([k]) => S[k]);
+const indice = `<nav class="sol-indice" aria-label="Nesta página">${disponiveis.map(([k], i) => `<a href="#${k}"><span>${num(i)}</span>${esc(S[k].menu || S[k].titulo)}</a>`).join('')}</nav>`;
+box.innerHTML = indice + disponiveis.map(([k, fn], i) =>
+  `<section class="sol-bloco sol-${k}" id="${k}">
+    <div class="sol-bloco-cab"><span class="sol-bloco-num">${num(i)}</span><span class="rot-sec">${esc(S[k].rotulo || S[k].menu || '')}</span></div>
+    <div class="sol-bloco-conteudo">${fn(S[k])}</div>
+  </section>`).join('');
 ligarEducacao(S.educacao);
 ligarSimulador();
 
