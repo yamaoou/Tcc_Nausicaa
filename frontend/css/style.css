@@ -538,3 +538,15 @@ body[data-pagina="solucoes"]{--ok:#2F6B3A;--atencao:#A5432F;--aviso:#B07A2A}
 .conta-seguranca{margin-top:22px;padding-top:16px;border-top:1px solid var(--linha);font-size:12px;color:var(--mute)}
 @media(max-width:900px){.conta-area{width:100%;justify-content:flex-start;flex-wrap:wrap;padding:4px 0 8px}}
 @media(max-width:760px){.solucoes-layout{grid-template-columns:1fr}.sol-metodos,.sol-paz,.sol-educacao,.sol-etapas,.sol-simulador,.sol-mundo{grid-column:1}.sol-indice{gap:6px}.sol-indice a{font-size:12px;padding:8px 10px}}
+
+/* Ajustes finais do rodapé em telas menores */
+@media(max-width:1100px){
+  .r1{grid-column:1 / span 6}
+  .r2{grid-column:7 / span 3}
+  .r3{grid-column:1 / span 6;margin-top:24px}
+  .r4{grid-column:7 / span 3;margin-top:24px}
+}
+@media(max-width:900px){
+  .rodape-in{grid-template-columns:1fr;row-gap:22px}
+  .r1,.r2,.r3,.r4{grid-column:1/-1;margin-top:0}
+}
