@@ -54,9 +54,13 @@ Recomendação: **PWA → Capacitor/Tauri**, reaproveitando todo o `frontend/`.
 7. **Separar o `script.js`.** Quando o código crescer, dividir por responsabilidade (busca, quiz,
    obras, favoritos) mantendo cada função com um único trabalho.
 
-## 5. Passo a passo para o PWA (primeira etapa)
+## 5. PWA já preparado no front-end
 
-1. Criar `frontend/manifest.webmanifest` (nome, cores do tema, ícones 192 e 512 px).
-2. Criar `frontend/sw.js` que guarda em cache HTML, CSS, JS e imagens locais.
-3. Registrar o service worker no `api.js`.
-4. Publicar em HTTPS (exigência do PWA) e testar a instalação pelo Chrome.
+O front-end agora inclui `manifest.webmanifest`, `sw.js` e registro automático do service worker em HTTPS. O cache armazena somente páginas e arquivos estáticos; não armazena credenciais nem dados privados. Para instalar, publique a pasta `frontend/` em HTTPS e use o comando Instalar do navegador.
+
+## 6. Passo a passo para evoluir para aplicativo nativo (futuro)
+
+1. Para um aplicativo Android/iOS empacotado, avalie Capacitor.
+2. Configure o endereço de uma API segura para autenticação e dados.
+3. Teste em aparelhos reais e prepare os ícones finais.
+4. Gere o pacote de instalação com o fluxo de build do Capacitor.
