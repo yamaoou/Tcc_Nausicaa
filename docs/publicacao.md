@@ -1,56 +1,41 @@
-# Publicação do site (Vercel e hospedagem PHP)
+# Publicação do Nausicaä (Vercel + PWA)
 
-## Resposta curta
+## Publicar rapidamente no Vercel
 
-- **O visitante não precisa de login** para ver o site. Login existe só para o **painel (administrador)** e para
-  **guardar a pontuação do quiz**. Ambos dependem do back-end (PHP + MySQL).
-- O **Vercel** hospeda muito bem o **front-end** (pasta `frontend/`), mas **não roda PHP nativamente** e **não
-  tem MySQL**. Sem back-end, o site funciona em "modo vitrine" (conteúdo do `js/dados.js`), sem painel e sem login.
+1. Entre em https://vercel.com e escolha **Add New → Project**.
+2. Importe o repositório `yamaoou/Tcc_Nausicaa`.
+3. Em **Root Directory**, selecione `frontend`.
+4. Em **Framework Preset**, selecione **Other**.
+5. Deixe Build Command e Output Directory vazios (site estático).
+6. Clique em **Deploy**.
 
-## Três formas de publicar
+O Vercel publica o front-end em HTTPS. O `api.js` desativa automaticamente as chamadas PHP fora do localhost. O service worker guarda arquivos estáticos para uso offline; não guarda senhas, sessões nem resultados privados.
 
-| Opção | Onde fica cada parte | Login/painel | Esforço |
-|---|---|---|---|
-| **A. Tudo em hospedagem com PHP + MySQL** (recomendada para o TCC) | site + PHP + banco no mesmo lugar | funciona | baixo |
-| **B. Só o front-end no Vercel ("vitrine")** | `frontend/` no Vercel | **não** funciona | muito baixo |
-| **C. Front no Vercel + back-end em outra hospedagem** | dois endereços diferentes | funciona, com ajustes | alto |
+## Login no front-end publicado
 
-**A.** Envie o projeto inteiro por FTP/gerenciador de arquivos da hospedagem, importe `banco/database.sql` pelo
-phpMyAdmin da hospedagem, crie `backend/config/config.php` com os dados do MySQL de lá e crie a sua conta
-de administrador. O `BACKEND` do `api.js` continua `'../backend/'`.
+A página `conta.html` oferece um perfil demonstrativo local. Ele fica salvo no armazenamento do navegador em que foi criado. Não é uma conta real: não sincroniza entre dispositivos, não protege dados privados e pode ser apagado ao limpar os dados do site. A senha fica armazenada como hash local, mas isso não transforma a solução em autenticação segura de servidor.
 
-**B.** No Vercel, importe o repositório e defina **Root Directory = `frontend`**. No `frontend/js/api.js`
-deixe `var BACKEND = '';`. Não é preciso `vercel.json`.
+## O que não funciona no Vercel estático
 
-**C.** Exige: `BACKEND` com o endereço completo (`https://seu-backend/backend/`), CORS no PHP e cookies de sessão
-com `SameSite=None; Secure` em HTTPS. Navegadores costumam bloquear cookies entre domínios diferentes, então o login
-pode falhar. Só escolha esta opção se for necessário.
+O Vercel não executa os arquivos PHP tradicionais deste repositório nem fornece o MySQL usado pelo painel. Portanto, o painel administrativo, o login PHP e a gravação dos resultados do quiz não funcionarão nessa publicação estática.
 
-## Sobre o PHP no Vercel
+Para autenticação real e painel, hospede o projeto completo em um serviço com PHP + MySQL ou mantenha o front-end no Vercel e migre o back-end para uma API hospedada separadamente (com CORS e autenticação configurados).
 
-Os ambientes oficiais do Vercel para funções são Node.js, Bun, Python, Go, Ruby, Rust e Wasm. PHP só existe
-por runtime comunitário (`vercel-php`), as funções têm sistema de arquivos somente leitura (só `/tmp` é gravável)
-e o Vercel não oferece MySQL. Por isso as sessões de login do PHP e o banco não são uma boa combinação com ele.
+## Atualizar o site
 
-## "Login do Vercel" (outra coisa)
+Depois de alterar arquivos e enviar um commit para a branch conectada ao Vercel, um novo deploy será feito automaticamente. Para atualizar manualmente, abra o projeto no Vercel e use **Deployments → Redeploy**.
 
-O Vercel tem a *Deployment Protection*, uma tela de login **da própria plataforma** que protege os endereços de
-**pré-visualização** (previews) e só deixa entrar quem tem conta no projeto. No plano gratuito o endereço de produção
-fica público. Se um colega abrir um preview e cair numa tela de login do Vercel, é isso: não é o login do site.
+## Instalar como programa (PWA)
 
-## Checklist de segurança antes de publicar
+1. Abra o endereço publicado no Chrome ou Edge.
+2. Aguarde a primeira visita terminar para o cache inicial ser criado.
+3. Clique no ícone **Instalar Nausicaä** na barra de endereço (ou menu ⋮ → **Instalar página como app**).
+4. Confirme. O Nausicaä passa a abrir em uma janela própria e pode ser fixado na barra de tarefas.
 
-- [ ] `backend/config/config.php` **não** está no GitHub (confira em github.com → pasta `backend/config`).
-- [ ] Trocar a senha do MySQL (a do XAMPP é vazia: não use em servidor público).
-- [ ] **Criar a conta de administrador logo após importar o banco**, antes de divulgar o endereço
-      (o primeiro cadastro vira administrador).
-- [ ] Apagar `backend/teste.php` do servidor.
-- [ ] Usar HTTPS.
-- [ ] Desligar a exibição de erros do PHP (`display_errors = Off`); os erros ficam no log do servidor.
-- [ ] Conferir `git status` antes de cada commit: nada de senha, `.env`, backup ou `.mp4`.
+No Android, abra no Chrome → menu ⋮ → **Instalar app** ou **Adicionar à tela inicial**.
 
-## Se uma senha já foi enviada ao GitHub
+O modo offline depende de uma primeira visita com internet. Páginas e arquivos estáticos já armazenados podem abrir sem conexão; recursos externos (fontes, vídeos e imagens hospedadas fora do projeto) podem continuar exigindo internet.
 
-1. **Troque a senha imediatamente** (apagar o arquivo depois não basta: ele fica no histórico).
-2. `git rm --cached backend/config/config.php` e faça um novo commit.
-3. Se o repositório for público, considere reescrever o histórico ou criar um repositório novo.
+## Publicação com PHP + MySQL
+
+Se precisar de login real, painel e resultados sincronizados, use hospedagem com PHP + MySQL. Importe `banco/database.sql`, configure `backend/config/config.php` com as credenciais do servidor e mantenha o back-end no mesmo domínio sempre que possível. Não publique as credenciais do banco no GitHub.
